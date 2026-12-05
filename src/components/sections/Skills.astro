@@ -40,6 +40,20 @@ const SKILLS_ICONS = {
   Astro: AstroIcon,
   PostgreSQL,
 };
+
+const SKILLS_URLS: Record<string, string> = {
+  HTML: "https://developer.mozilla.org/docs/Web/HTML",
+  CSS: "https://developer.mozilla.org/docs/Web/CSS",
+  JavaScript: "https://developer.mozilla.org/docs/Web/JavaScript",
+  TypeScript: "https://www.typescriptlang.org",
+  React: "https://react.dev",
+  Astro: "https://astro.build",
+  "Node.js": "https://nodejs.org",
+  MySQL: "https://www.mysql.com",
+  PostgreSQL: "https://www.postgresql.org",
+  Python: "https://www.python.org",
+  Git: "https://git-scm.com",
+};
 ---
 
 <Area title="Habilidades">
@@ -54,8 +68,10 @@ const SKILLS_ICONS = {
 
             return (
               <li>
-                {Icon && <Icon />}
-                {skill}
+                <a href={SKILLS_URLS[skill]} target="_blank" rel="noopener noreferrer">
+                  {Icon && <Icon />}
+                  {skill}
+                </a>
               </li>
             );
           })}
@@ -83,7 +99,7 @@ const SKILLS_ICONS = {
     gap: 8px;
   }
 
-  li {
+  li a {
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -94,5 +110,10 @@ const SKILLS_ICONS = {
     font-weight: 500;
     gap: 4px;
     padding: 0.2rem 0.6rem;
+  }
+
+  li a:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
   }
 </style>
