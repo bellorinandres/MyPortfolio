@@ -134,6 +134,15 @@ const screenshots = import.meta.glob<{ default: ImageMetadata }>("../../assets/p
     text-decoration: underline;
   }
 
+  /* Sublinhado fixo na tela: no celular não há hover para revelar o link. */
+  @media screen {
+    article h3 a:not(.github-code-link) {
+      text-decoration: underline;
+      text-decoration-color: var(--text-subtle);
+      text-underline-offset: 3px;
+    }
+  }
+
   article p {
     font-size: 0.75rem;
     line-height: 1.2rem;

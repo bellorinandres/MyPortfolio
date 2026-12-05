@@ -110,9 +110,10 @@ const profilesInfo = profiles.map(({ network, url }) => {
     handler?: () => void;
   }
 
-  import HotKeyPad from "hotkeypad";
   import { shareCv } from "@/shareCv";
 
+  async function loadPalette() {
+  const { default: HotKeyPad } = await import("hotkeypad");
   const hotkeypad = new HotKeyPad();
   const info = hotkeypad.instance.getAttribute("data-info") ?? "[]";
   const parsedInfo = JSON.parse(info) as Info[];
@@ -168,21 +169,31 @@ const profilesInfo = profiles.map(({ network, url }) => {
     ...data,
   ]);
 
-  const footerButton = document.getElementById("footer-button");
-  footerButton?.addEventListener("click", () => {
-    var event = new KeyboardEvent("keydown", {
-      key: "K",
-      code: "KeyK",
-      keyCode: 75,
-      which: 75,
-      ctrlKey: true,
-      altKey: false,
-      shiftKey: false,
-      metaKey: false,
-    });
+  return hotkeypad;
+  }
 
-    document.dispatchEvent(event);
-  });
+  // A paleta só é baixada no primeiro uso. Depois, a própria lib trata o Ctrl+K.
+  let palette: ReturnType<typeof loadPalette> | undefined;
+
+  async function openFirstTime() {
+    if (palette) return;
+    palette = loadPalette();
+    document.removeEventListener("keydown", onShortcut);
+    footerButton?.removeEventListener("click", openFirstTime);
+    const hotkeypad = await palette;
+    hotkeypad.open();
+    footerButton?.addEventListener("click", () => hotkeypad.open());
+  }
+
+  function onShortcut(event: KeyboardEvent) {
+    if (event.code !== "KeyK" || !(event.ctrlKey || event.metaKey)) return;
+    event.preventDefault();
+    openFirstTime();
+  }
+
+  const footerButton = document.getElementById("footer-button");
+  document.addEventListener("keydown", onShortcut);
+  footerButton?.addEventListener("click", openFirstTime);
 </script>
 
 <style is:global>
