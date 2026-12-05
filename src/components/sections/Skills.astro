@@ -68,10 +68,15 @@ const SKILLS_URLS: Record<string, string> = {
 
             return (
               <li>
-                <a href={SKILLS_URLS[skill]} target="_blank" rel="noopener noreferrer">
+                <a class="chip no-print" href={SKILLS_URLS[skill]} target="_blank" rel="noopener noreferrer">
                   {Icon && <Icon />}
                   {skill}
                 </a>
+                {/* Sem link no PDF: CSS não remove a área clicável de um <a>. */}
+                <span class="chip pdf">
+                  {Icon && <Icon />}
+                  {skill}
+                </span>
               </li>
             );
           })}
@@ -99,7 +104,7 @@ const SKILLS_URLS: Record<string, string> = {
     gap: 8px;
   }
 
-  li a {
+  .chip {
     align-items: center;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -112,8 +117,18 @@ const SKILLS_URLS: Record<string, string> = {
     padding: 0.2rem 0.6rem;
   }
 
-  li a:hover {
+  a.chip:hover {
     background: var(--surface-hover);
     border-color: var(--border-strong);
+  }
+
+  .pdf {
+    display: none;
+  }
+
+  @media print {
+    .pdf {
+      display: flex;
+    }
   }
 </style>
