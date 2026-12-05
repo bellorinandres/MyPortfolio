@@ -23,7 +23,7 @@ const SOCIAL_ICONS = {
   <div class="container">
     <div class="info">
       <h1>{name}</h1>
-      <h2>{label}</h2>
+      <p class="role">{label}</p>
       <span>
         {location.city} - {location.region}
       </span>
@@ -111,7 +111,7 @@ const SOCIAL_ICONS = {
     font-size: 2rem;
   }
 
-  h2 {
+  .role {
     color: var(--text-muted);
     font-weight: 500;
     font-size: 1.1rem;
@@ -213,7 +213,7 @@ const SOCIAL_ICONS = {
       align-items: center;
     }
 
-    h2 {
+    .role {
       text-wrap: balance;
     }
 
