@@ -77,6 +77,15 @@ import { work } from "@cv";
     text-decoration: underline;
   }
 
+  /* Sublinhado fixo na tela: no celular não há hover para revelar o link. */
+  @media screen {
+    article a {
+      text-decoration: underline;
+      text-decoration-color: var(--text-subtle);
+      text-underline-offset: 3px;
+    }
+  }
+
   article h4 {
     color: var(--text-muted);
     font-weight: 400;
