@@ -113,6 +113,19 @@
   ],
   "projects": [
     {
+      "name": "Desenredo",
+      "isActive": true,
+      "description": "Jogo de quebra-cabeça para celular, sem anúncios: o jogador retira as setas de um emaranhado e revela um desenho. Funciona offline, pode ser instalado e tem 60 níveis, todos com solução.",
+      "highlights": [
+        "JavaScript",
+        "Canvas",
+        "PWA",
+        "Vercel"
+      ],
+      "image": "desenredo.webp",
+      "url": "https://desenredo.vercel.app"
+    },
+    {
       "name": "CompraJá",
       "isActive": true,
       "description": "Aplicativo web para criar e organizar listas de compras de forma rápida e inteligente, com controle de gastos em tempo real.",
